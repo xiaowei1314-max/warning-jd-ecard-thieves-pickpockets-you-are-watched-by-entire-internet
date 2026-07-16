@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>⚠️ 警告：偷京东E卡的人，你已被全网围观</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700;900&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Noto Sans SC', sans-serif;
+    background: #0a0a0a;
+    color: #fff;
+    overflow-x: hidden;
+    min-height: 100vh;
+  }
+
+  /* 闪烁红色警告背景 */
+  .alert-bg {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: radial-gradient(ellipse at center, rgba(200,0,0,0.15) 0%, transparent 70%);
+    animation: pulse 2s ease-in-out infinite;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 1; }
+  }
+
+  /* 顶部警告条 */
+  .warning-bar {
+    background: repeating-linear-gradient(
+      45deg,
+      #ff0000,
+      #ff0000 10px,
+      #000 10px,
+      #000 20px
+    );
+    padding: 8px 0;
+    position: relative;
+    z-index: 2;
+  }
+
+  .warning-bar-inner {
+    background: #0a0a0a;
+    text-align: center;
+    padding: 12px;
+    font-size: 18px;
+    font-weight: 700;
+    color: #ff4444;
+    letter-spacing: 6px;
+    animation: textFlash 1s ease-in-out infinite;
+  }
+
+  @keyframes textFlash {
+    0%, 100% { color: #ff4444; }
+    50% { color: #ffcc00; }
+  }
+
+  /* 主容器 */
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 40px 20px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* 大标题 */
+  .main-title {
+    text-align: center;
+    margin-bottom: 50px;
+  }
+
+  .main-title .icon {
+    font-size: 100px;
+    animation: shake 0.5s ease-in-out infinite;
+    display: inline-block;
+  }
+
+  @keyframes shake {
+    0%, 100% { transform: rotate(0deg); }
+    25% { transform: rotate(-10deg); }
+    75% { transform: rotate(10deg); }
+  }
+
+  .main-title h1 {
+    font-size: 48px;
+    font-weight: 900;
+    background: linear-gradient(135deg, #ff0000, #ff6600, #ff0000);
+    background-size: 200% 200%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: gradientMove 3s ease infinite;
+    margin: 20px 0 10px;
+    line-height: 1.3;
+  }
+
+  @keyframes gradientMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  .main-title .subtitle {
+    font-size: 20px;
+    color: #888;
+    margin-top: 10px;
+  }
+
+  /* 羞辱卡片 */
+  .shame-card {
+    background: linear-gradient(135deg, #1a1a2e, #16213e);
+    border: 2px solid #ff4444;
+    border-radius: 16px;
+    padding: 35px;
+    margin-bottom: 30px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+
+  .shame-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 40px rgba(255, 0, 0, 0.3);
+  }
+
+  .shame-card::before {
+    content: '';
+    position: absolute;
+    top: -2px; left: -2px; right: -2px; bottom: -2px;
+    background: linear-gradient(45deg, #ff0000, transparent, #ff6600, transparent);
+    z-index: -1;
+    border-radius: 16px;
+    animation: borderGlow 3s linear infinite;
+    background-size: 300% 300%;
+  }
+
+  @keyframes borderGlow {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  .shame-card h2 {
+    font-size: 26px;
+    color: #ff6644;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .shame-card p {
+    font-size: 17px;
+    line-height: 1.9;
+    color: #ccc;
+  }
+
+  .shame-card .highlight {
+    color: #ff4444;
+    font-weight: 700;
+  }
+
+  .shame-card .gold {
+    color: #ffd700;
+    font-weight: 700;
+  }
+
+  /* 罪状清单 */
+  .crime-list {
+    list-style: none;
+    padding: 0;
+  }
+
+  .crime-list li {
+    padding: 15px 20px;
+    margin-bottom: 12px;
+    background: rgba(255, 0, 0, 0.08);
+    border-left: 4px solid #ff4444;
+    border-radius: 0 8px 8px 0;
+    font-size: 17px;
+    line-height: 1.7;
+    color: #ddd;
+    transition: background 0.3s;
+  }
+
+  .crime-list li:hover {
+    background: rgba(255, 0, 0, 0.15);
+  }
+
+  .crime-list li .num {
+    display: inline-block;
+    background: #ff4444;
+    color: #fff;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    text-align: center;
+    line-height: 28px;
+    font-weight: 700;
+    margin-right: 12px;
+    font-size: 14px;
+  }
+
+  /* 大字报区域 */
+  .poster-section {
+    text-align: center;
+    padding: 60px 20px;
+    margin: 40px 0;
+    background: linear-gradient(180deg, transparent, rgba(255,0,0,0.05), transparent);
+    border-top: 1px solid rgba(255,68,68,0.3);
+    border-bottom: 1px solid rgba(255,68,68,0.3);
+  }
+
+  .poster-section .big-text {
+    font-size: 64px;
+    font-weight: 900;
+    color: #ff0000;
+    text-shadow: 0 0 30px rgba(255,0,0,0.5);
+    margin-bottom: 20px;
+    animation: bigPulse 2s ease-in-out infinite;
+  }
+
+  @keyframes bigPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+  }
+
+  .poster-section .desc {
+    font-size: 22px;
+    color: #999;
+    max-width: 600px;
+    margin: 0 auto;
+    line-height: 1.8;
+  }
+
+  /* 嘲讽弹幕 */
+  .danmu-container {
+    position: relative;
+    height: 200px;
+    overflow: hidden;
+    margin: 40px 0;
+    background: rgba(0,0,0,0.5);
+    border-radius: 12px;
+    border: 1px solid #333;
+  }
+
+  .danmu {
+    position: absolute;
+    white-space: nowrap;
+    font-size: 20px;
+    font-weight: 700;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+    animation: danmuMove linear infinite;
+  }
+
+  @keyframes danmuMove {
+    from { transform: translateX(100vw); }
+    to { transform: translateX(-100%); }
+  }
+
+  /* 嘲讽语录 */
+  .quote-box {
+    background: #111;
+    border: 1px solid #333;
+    border-radius: 12px;
+    padding: 25px 30px;
+    margin: 20px 0;
+    position: relative;
+  }
+
+  .quote-box::before {
+    content: '"';
+    position: absolute;
+    top: -10px;
+    left: 20px;
+    font-size: 60px;
+    color: #ff4444;
+    font-family: Georgia, serif;
+    line-height: 1;
+  }
+
+  .quote-box p {
+    font-size: 18px;
+    color: #aaa;
+    line-height: 1.8;
+    font-style: italic;
+    padding-left: 20px;
+  }
+
+  .quote-box .author {
+    text-align: right;
+    color: #666;
+    margin-top: 10px;
+    font-style: normal;
+    font-size: 14px;
+  }
+
+  /* 滚动公告 */
+  .marquee-bar {
+    background: #ff0000;
+    color: #fff;
+    padding: 12px 0;
+    font-size: 18px;
+    font-weight: 700;
+    overflow: hidden;
+    margin: 30px 0;
+    border-radius: 8px;
+  }
+
+  .marquee-text {
+    display: inline-block;
+    white-space: nowrap;
+    animation: marquee 15s linear infinite;
+  }
+
+  @keyframes marquee {
+    from { transform: translateX(100%); }
+    to { transform: translateX(-100%); }
+  }
+
+  /* 底部 */
+  .footer {
+    text-align: center;
+    padding: 60px 20px;
+    color: #444;
+    font-size: 14px;
+    border-top: 1px solid #1a1a1a;
+  }
+
+  .footer .stamp {
+    display: inline-block;
+    border: 3px solid #ff4444;
+    color: #ff4444;
+    padding: 15px 30px;
+    font-size: 24px;
+    font-weight: 900;
+    transform: rotate(-8deg);
+    margin-bottom: 20px;
+    letter-spacing: 4px;
+    opacity: 0.8;
+  }
+
+  /* 响应式 */
+  @media (max-width: 600px) {
+    .main-title h1 { font-size: 32px; }
+    .poster-section .big-text { font-size: 40px; }
+    .shame-card { padding: 20px; }
+    .shame-card h2 { font-size: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="alert-bg"></div>
+
+<div class="warning-bar">
+  <div class="warning-bar-inner">
+    ⚠️ 全 网 通 缉 · 偷 京 东 E 卡 的 扒 手 请 自 觉 投 案 ⚠️
+  </div>
+</div>
+
+<div class="container">
+
+  <div class="main-title">
+    <div class="icon">🚨</div>
+    <h1>偷京东E卡的人<br>你已经被全网围观了</h1>
+    <p class="subtitle">—— 致那些伸出不该伸的手的"人才"们 ——</p>
+  </div>
+
+  <!-- 第一张卡片 -->
+  <div class="shame-card">
+    <h2>🫵 说的就是你</h2>
+    <p>
+      你以为偷几张京东E卡就神不知鬼不觉了？<span class="highlight">每一张卡都有编号，每一笔交易都有记录。</span>
+      京东后台、支付渠道、物流信息全链路可追溯。你拿到卡的那一刻，证据链就已经锁定了。
+      你以为你在薅羊毛，其实你在<span class="gold">给自己挖坑</span>。
+    </p>
+  </div>
+
+  <!-- 罪状清单 -->
+  <div class="shame-card">
+    <h2>📋 偷E卡扒手の七宗罪</h2>
+    <ul class="crime-list">
+      <li><span class="num">1</span>别人的卡你也敢偷？这叫<span class="highlight">盗窃</span>, 刑法第二百六十四条了解一下</li>
+      <li><span class="num">2</span>E卡有编号有记录, 你以为是捡路边的钱？<span class="highlight">追溯到你只是时间问题</span></li>
+      <li><span class="num">3</span>用偷来的卡买东西, 消费记录就是你的<span class="highlight">自供状</span></li>
+      <li><span class="num">4</span>转卖套现？<span class="highlight">销赃也是犯罪</span>, 买卡的人一起进去</li>
+      <li><span class="num">5</span>面额几百块的卡, 累积到<span class="highlight">1000元就够立案标准</span>了, 你算算自己偷了多少</li>
+      <li><span class="num">6</span>网络不是法外之地, 电子证据比纸质证据<span class="highlight">更难销毁</span></li>
+      <li><span class="num">7</span>为几百块钱背上案底, 以后贷款、考公、就业全完蛋, <span class="gold">性价比为零</span></li>
+    </ul>
+  </div>
+
+  <!-- 大字报 -->
+  <div class="poster-section">
+    <div class="big-text">丢 人 现 眼</div>
+    <p class="desc">
+      偷E卡的人，你的行为已经被记录。<br>
+      每一分不义之财，都在给你的人生减分。<br>
+      <strong style="color:#ff4444">现在回头，还来得及。</strong>
+    </p>
+  </div>
+
+  <!-- 滚动公告 -->
+  <div class="marquee-bar">
+    <span class="marquee-text">
+      🔴 警告：盗窃京东E卡属于违法行为，金额累计可构成刑事犯罪 · 所有卡号交易记录均可追溯 · 请勿以身试法 · 已有多起因盗窃虚拟卡券被刑拘的案例 · 天网恢恢疏而不漏 🔴
+    </span>
+  </div>
+
+  <!-- 嘲讽语录 -->
+  <div class="shame-card">
+    <h2>🎤 来自网友的"问候"</h2>
+    <div class="quote-box">
+      <p>偷E卡的人，你妈知道你在外面干这种事吗？她辛辛苦苦把你养大，不是让你偷别人购物卡的。</p>
+      <div class="author">—— 热心网友A</div>
+    </div>
+    <div class="quote-box">
+      <p>几百块的E卡就让你丢掉底线了？你的人生也太便宜了吧。</p>
+      <div class="author">—— 路过的正义路人</div>
+    </div>
+    <div class="quote-box">
+      <p>建议偷E卡的人把时间花在正道上，去搬砖一天赚的都比你偷的多，至少花得心安理得。</p>
+      <div class="author">—— 打工人代表</div>
+    </div>
+    <div class="quote-box">
+      <p>你以为你聪明？真正聪明的人不会为这点钱赌上自己的前途。你那点小伎俩在大数据面前就是个笑话。</p>
+      <div class="author">—— IT从业者</div>
+    </div>
+    <div class="quote-box">
+      <p>偷E卡的人这辈子最大的成就，就是被别人当成反面教材。恭喜你了。</p>
+      <div class="author">—— 吃瓜群众</div>
+    </div>
+  </div>
+
+  <!-- 弹幕区 -->
+  <div class="danmu-container" id="danmuBox"></div>
+
+  <!-- 法律科普 -->
+  <div class="shame-card">
+    <h2>⚖️ 法律小课堂</h2>
+    <p>
+      根据《中华人民共和国刑法》第二百六十四条：<span class="highlight">盗窃公私财物，数额较大的，处三年以下有期徒刑、拘役或者管制，并处或者单处罚金。</span>
+      数额巨大或者有其他严重情节的，处三年以上十年以下有期徒刑。
+    </p>
+    <br>
+    <p>
+      京东E卡属于<span class="gold">有价支付凭证</span>，盗窃E卡与盗窃现金在法律上同等对待。
+      虚拟卡券的每一笔使用记录都留存在京东服务器，<span class="highlight">这是比偷现金更容易被抓住的犯罪</span>。
+      所以，如果你正在看这个页面，劝你：<span class="gold">把卡还回去，或者直接去派出所自首，争取从轻处理。</span>
+    </p>
+  </div>
+
+  <!-- 最终大字报 -->
+  <div class="poster-section">
+    <div class="big-text" style="color: #ffd700;">莫 伸 手</div>
+    <p class="desc">
+      伸手必被捉。<br>
+      这个道理，从小老师就教过。<br>
+      <strong style="color:#ffd700">别让你的人生，栽在一张E卡上。</strong>
+    </p>
+  </div>
+
+  <div class="footer">
+    <div class="stamp">全 网 公 示</div>
+    <p>本页面献给所有偷过、正在偷、打算偷京东E卡的人</p>
+    <p style="margin-top: 8px;">正义或许会迟到，但从不会缺席</p>
+    <p style="margin-top: 20px; color: #333;">—— 一个被偷过E卡的受害者 · 致所有扒手 ——</p>
+  </div>
+
+</div>
+
+<div class="warning-bar" style="margin-top: 40px;">
+  <div class="warning-bar-inner">
+    ⚠️ 天 网 恢 恢 · 疏 而 不 漏 · 偷 卡 必 被 捉 ⚠️
+  </div>
+</div>
+
+<script>
+  // 弹幕内容
+  const danmuTexts = [
+    { text: '偷E卡的人丢不丢人啊', color: '#ff4444' },
+    { text: '笑死 偷虚拟卡也算本事？', color: '#ffcc00' },
+    { text: '建议直接自首', color: '#ff6644' },
+    { text: '有手有脚不去干活', color: '#ff8844' },
+    { text: '这种人就是社会的蛀虫', color: '#ff4444' },
+    { text: '你以为没人知道？', color: '#ffaa00' },
+    { text: 'E卡都有编号的 你跑不掉', color: '#ff6644' },
+    { text: '偷卡的人你良心不会痛吗', color: '#ff4444' },
+    { text: '大数据时代你无处可藏', color: '#ffcc00' },
+    { text: '为几百块毁一辈子 值吗', color: '#ff8844' },
+    { text: '正义可能会迟到 但绝不缺席', color: '#ffd700' },
+    { text: '丢人丢到全网了', color: '#ff4444' },
+    { text: '好好做人不行吗', color: '#ff6644' },
+    { text: '偷卡贼 社会性死亡', color: '#ff4444' },
+    { text: '回头是岸', color: '#ffd700' },
+    { text: '伸手必被捉', color: '#ff4444' },
+    { text: '你妈知道你在外面偷东西吗', color: '#ff8844' },
+    { text: '几百块就暴露了你的人品', color: '#ffcc00' },
+  ];
+
+  const container = document.getElementById('danmuBox');
+
+  function createDanmu() {
+    const item = danmuTexts[Math.floor(Math.random() * danmuTexts.length)];
+    const el = document.createElement('div');
+    el.className = 'danmu';
+    el.textContent = item.text;
+    el.style.color = item.color;
+    el.style.top = Math.random() * 160 + 'px';
+    el.style.animationDuration = (6 + Math.random() * 6) + 's';
+    el.style.animationDelay = Math.random() * 2 + 's';
+    container.appendChild(el);
+
+    el.addEventListener('animationend', () => el.remove());
+  }
+
+  // 初始弹幕
+  for (let i = 0; i < 8; i++) {
+    setTimeout(createDanmu, i * 400);
+  }
+
+  // 持续生成弹幕
+  setInterval(createDanmu, 800);
+</script>
+
+</body>
+</html>
